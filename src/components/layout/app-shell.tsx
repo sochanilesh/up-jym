@@ -1,0 +1,31 @@
+import type { ReactNode } from "react";
+import { AccountMenu } from "./account-menu";
+import { Brand } from "./brand";
+import { MobileNav } from "./mobile-nav";
+import { NavLinks } from "./nav-links";
+
+export function AppShell({ username, children }: { username: string; children: ReactNode }) {
+  return (
+    <div className="min-h-dvh lg:grid lg:grid-cols-[264px_1fr]">
+      {/* Desktop sidebar */}
+      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-border bg-surface px-4 py-6 lg:flex">
+        <div className="mb-10 px-1">
+          <Brand />
+        </div>
+        <div className="flex-1 overflow-y-auto pl-4 -ml-4">
+          <NavLinks />
+        </div>
+        <AccountMenu username={username} />
+      </aside>
+
+      <div className="flex min-w-0 flex-col">
+        {/* Mobile / tablet top bar + drawer */}
+        <MobileNav brand={<Brand />} account={<AccountMenu username={username} />} />
+
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}

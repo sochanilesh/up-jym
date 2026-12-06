@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Volt Fitness design system — BodyFitness Gym
+   Dark by default. Lime is reserved for primary actions, active nav
+   and key highlights.
+------------------------------------------------------------------- */
+@theme {
+  --color-primary: #b7f34a;
+  --color-primary-hover: #c8f770;
+  --color-primary-ink: #0b0f0e;
+
+  --color-bg: #0b0f0e;
+  --color-surface: #171d1a;
+  --color-surface-hover: #202923;
+  --color-border: #303a32;
+
+  --color-text: #f5f7f2;
+  --color-muted: #a0aaa1;
+
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+  --color-accent: #8b5cf6;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  color: var(--color-text);
+}
+
+/* Visible, on-brand focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Tabular figures for stats and money */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
