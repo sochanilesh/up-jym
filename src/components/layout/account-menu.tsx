@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/icon";
 export function AccountMenu({ username }: { username: string }) {
   const initial = username.charAt(0).toUpperCase() || "A";
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-border bg-bg/60 p-2.5">
+    <div className="flex items-center gap-3 rounded-card border border-border bg-bg/60 p-2.5">
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary font-display text-lg font-bold text-primary-ink">
         {initial}
       </span>
@@ -15,7 +15,7 @@ export function AccountMenu({ username }: { username: string }) {
       <form action={logout}>
         <button
           type="submit"
-          className="grid h-9 w-9 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-hover hover:text-danger"
+          className="grid h-9 w-9 place-items-center rounded-control text-muted transition-colors hover:bg-surface-hover hover:text-danger"
           aria-label="Sign out"
           title="Sign out"
         >

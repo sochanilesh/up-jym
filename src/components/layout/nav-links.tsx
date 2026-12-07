@@ -20,15 +20,12 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors",
+              "group relative flex items-center gap-3 rounded-control px-3 py-2.5 text-[15px] font-medium transition-colors",
               active
-                ? "bg-primary/10 text-primary"
+                ? "bg-primary text-primary-ink shadow-lg shadow-primary/25"
                 : "text-muted hover:bg-surface-hover hover:text-text",
             )}
           >
-            {active && (
-              <span aria-hidden className="absolute -left-4 top-2 bottom-2 w-1 rounded-r-full bg-primary" />
-            )}
             <Icon name={item.icon} />
             {item.label}
           </Link>

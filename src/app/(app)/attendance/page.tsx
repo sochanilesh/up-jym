@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AttendanceButton } from "@/components/attendance/attendance-button";
 import { AttendanceNotice } from "@/components/attendance/attendance-notice";
+import { LiveRefresh } from "@/components/live/live-refresh";
 import { VisitList } from "@/components/attendance/visit-list";
 import { MemberStatusBadge } from "@/components/members/status-badge";
 import { SheetsUnavailable } from "@/components/members/sheets-unavailable";
@@ -43,6 +44,7 @@ export default async function AttendancePage(props: PageProps<"/attendance">) {
     <PageHeader
       title="Attendance"
       description={isToday ? `Check members in and out · Today, ${formatDate(today)}` : `History for ${formatDate(date)}`}
+      actions={isToday ? <LiveRefresh /> : undefined}
     />
   );
 
@@ -83,7 +85,7 @@ export default async function AttendancePage(props: PageProps<"/attendance">) {
       <AttendanceNotice params={sp} members={members} />
 
       <section aria-label="Attendance summary" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <StatCard label="Inside now" value={isToday ? day.inside.length : null} icon="userCheck" tone="lime" />
+        <StatCard label="Inside now" value={isToday ? day.inside.length : null} icon="userCheck" tone="primary" />
         <StatCard label={isToday ? "Check-ins today" : "Check-ins"} value={day.checkIns} icon="doorIn" tone="info" />
         <StatCard label={isToday ? "Check-outs today" : "Check-outs"} value={day.checkOuts} icon="doorOut" tone="accent" />
         <StatCard label="Average visit" value={avg === null ? null : formatDuration(avg)} icon="clock" tone="success" />

@@ -1,33 +1,41 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Volt Fitness design system — BodyFitness Gym
-   Dark by default. Lime is reserved for primary actions, active nav
-   and key highlights.
+   BodyFitness Gym design system — pure dark (neutral greys) + lime green
+   (accent went lime → blue → back to lime on 2026-12-07).
+   Lime is reserved for primary actions, active nav and key highlights.
+   Text on lime is dark (primary-ink) for contrast.
 ------------------------------------------------------------------- */
 @theme {
   --color-primary: #b7f34a;
   --color-primary-hover: #c8f770;
   --color-primary-ink: #0b0f0e;
 
-  --color-bg: #0b0f0e;
-  --color-surface: #171d1a;
-  --color-surface-hover: #202923;
-  --color-border: #303a32;
+  --color-bg: #0e0e0e;
+  --color-surface: #1a1a1a;
+  --color-surface-hover: #252525;
+  --color-border: #262626;
 
-  --color-text: #f5f7f2;
-  --color-muted: #a0aaa1;
+  --color-text: #f5f5f5;
+  --color-muted: #9a9a9a;
 
   --color-success: #22c55e;
   --color-warning: #f59e0b;
   --color-danger: #ef4444;
-  --color-info: #3b82f6;
+  --color-info: #38bdf8;
   --color-accent: #8b5cf6;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1rem;
+  /* Cards and bordered boxes: 10px. Inputs, selects and buttons: 5px. */
+  --radius-card: 10px;
+  --radius-control: 5px;
+
+  /* Body text is 15px. "text-sm" (used for most labels, table cells,
+     descriptions and buttons) is matched to it so all body copy is 15px. */
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
 }
 
 :root {
@@ -42,6 +50,8 @@ body {
 
 body {
   font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -59,4 +69,76 @@ body {
 /* Tabular figures for stats and money */
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------
+   Motion — subtle, quick, and switched off for reduced-motion users.
+------------------------------------------------------------------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes row-flash {
+  from {
+    background-color: color-mix(in srgb, var(--color-primary) 38%, var(--color-surface-hover));
+  }
+}
+
+@keyframes live-ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Whole page eases in on navigation */
+.animate-page {
+  animation: fade-up 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Children appear one after another */
+.stagger > * {
+  animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.stagger > *:nth-child(2) { animation-delay: 50ms; }
+.stagger > *:nth-child(3) { animation-delay: 100ms; }
+.stagger > *:nth-child(4) { animation-delay: 150ms; }
+.stagger > *:nth-child(5) { animation-delay: 200ms; }
+.stagger > *:nth-child(6) { animation-delay: 250ms; }
+.stagger > *:nth-child(n + 7) { animation-delay: 300ms; }
+
+/* Row just checked in/out briefly glows blue */
+.row-flash > td {
+  animation: row-flash 2.2s ease-out;
+}
+
+/* Pulsing "live" dot */
+.live-dot {
+  position: relative;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

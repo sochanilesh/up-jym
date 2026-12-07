@@ -111,9 +111,9 @@ export default async function MemberPage(props: PageProps<"/members/[id]">) {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           {photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- private, auth-checked file
-            <img src={photoUrl} alt="" className="h-16 w-16 shrink-0 rounded-2xl border border-border object-cover" />
+            <img src={photoUrl} alt="" className="h-16 w-16 shrink-0 rounded-card border border-border object-cover" />
           ) : (
-            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-primary/12 font-display text-2xl font-bold text-primary">
+            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-card bg-primary/12 font-display text-2xl font-bold text-primary">
               {initials || "?"}
             </span>
           )}

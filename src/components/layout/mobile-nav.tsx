@@ -41,7 +41,7 @@ export function MobileNav({ brand, account }: { brand: ReactNode; account: React
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-surface text-text"
+          className="grid h-10 w-10 place-items-center rounded-control border border-border bg-surface text-text"
           aria-label="Open menu"
           aria-expanded={open}
           aria-controls="mobile-drawer"
@@ -68,7 +68,7 @@ export function MobileNav({ brand, account }: { brand: ReactNode; account: React
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-hover hover:text-text"
+            className="grid h-9 w-9 place-items-center rounded-control text-muted hover:bg-surface-hover hover:text-text"
             aria-label="Close menu"
           >
             <Icon name="close" />

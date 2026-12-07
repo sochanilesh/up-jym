@@ -117,7 +117,7 @@ export default async function FeesPage(props: PageProps<"/fees">) {
         <StatCard label="Due today" value={dueToday} icon="wallet" tone="warning" />
         <StatCard label="Overdue" value={overdue} icon="alert" tone="danger" />
         <StatCard label={`Due in next ${REMINDER_WINDOW_DAYS} days`} value={upcoming} icon="clock" tone="info" />
-        <StatCard label="Unpaid balances" value={formatInr(outstanding)} icon="fees" tone="lime" />
+        <StatCard label="Unpaid balances" value={formatInr(outstanding)} icon="fees" tone="primary" />
       </section>
 
       <Card>

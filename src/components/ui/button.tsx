@@ -3,15 +3,17 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Spinner } from "./spinner";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "soft" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 select-none whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-all duration-150 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 select-none whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-primary text-primary-ink hover:bg-primary-hover",
-  secondary: "border border-border bg-surface text-text hover:bg-surface-hover",
+  primary: "bg-primary text-primary-ink shadow-md shadow-primary/20 hover:bg-primary-hover",
+  /* Lime text on 10% lime; turns solid lime with dark text on hover. */
+  soft: "bg-primary/10 text-primary hover:bg-primary hover:text-primary-ink",
+  secondary: "bg-surface-hover text-text hover:bg-[#2f2f2f]",
   ghost: "text-muted hover:bg-surface-hover hover:text-text",
   danger: "bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25",
 };

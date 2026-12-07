@@ -26,7 +26,7 @@ export function DeleteMemberButton({
   }
 
   return (
-    <form action={formAction} className="w-full space-y-3 rounded-xl border border-danger/30 bg-danger/10 p-4">
+    <form action={formAction} className="w-full space-y-3 rounded-card border border-danger/30 bg-danger/10 p-4">
       <p className="text-sm">
         Delete <strong>{name}</strong> permanently? Their row is removed from the Members sheet. Their fee and attendance records are kept for your history. This can&apos;t be undone.
       </p>

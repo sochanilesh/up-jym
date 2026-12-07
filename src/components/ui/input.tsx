@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const control = cn(
-  "w-full rounded-xl border border-border bg-bg px-3.5 text-[15px] text-text placeholder:text-muted/70",
+  "w-full rounded-control border border-border bg-bg px-3.5 text-[15px] text-text placeholder:text-muted/70",
   "transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25",
   "disabled:opacity-60 aria-[invalid=true]:border-danger",
 );

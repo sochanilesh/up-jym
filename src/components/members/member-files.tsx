@@ -131,7 +131,7 @@ export function MemberFiles({
 
         {/* Photo */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-border bg-bg">
+          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-card border border-border bg-bg">
             {photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- private, auth-checked file; next/image can't fetch it
               <img src={photoUrl} alt={`Photo of ${memberName}`} className="h-full w-full object-cover" />
@@ -190,11 +190,11 @@ export function MemberFiles({
           {documents.length === 0 ? (
             <p className="mt-1 text-sm text-muted">No documents uploaded yet.</p>
           ) : (
-            <ul className="mt-3 divide-y divide-border rounded-xl border border-border">
+            <ul className="mt-3 divide-y divide-border rounded-card border border-border">
               {documents.map((d) => (
                 <li key={d.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-info/10 text-[#8db4ff]">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-info/10 text-[#7dd3fc]">
                       <Icon name="idCard" className="h-[18px] w-[18px]" />
                     </span>
                     <div className="min-w-0">
@@ -210,7 +210,7 @@ export function MemberFiles({
                       href={`${base}/${d.id}`}
                       target="_blank"
                       rel="noopener"
-                      className="inline-flex h-9 items-center rounded-xl border border-border px-3 text-sm font-semibold hover:bg-surface-hover"
+                      className="inline-flex h-9 items-center rounded-control border border-border px-3 text-sm font-semibold hover:bg-surface-hover"
                     >
                       View
                     </a>

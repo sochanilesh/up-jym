@@ -37,6 +37,10 @@ const paths = {
   chevronLeft: "M15 6l-6 6 6 6",
   idCard: "M3 6h18v12H3V6Zm4 9h4M7 12h4M15 11.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm-2 3.5a2 2 0 0 1 4 0",
   wrench: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z",
+  refresh: "M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4",
+  sort: "M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4",
+  sortUp: "M12 19V5M6 11l6-6 6 6",
+  sortDown: "M12 5v14M6 13l6 6 6-6",
 } as const;
 
 export type IconName = keyof typeof paths;

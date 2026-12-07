@@ -26,7 +26,7 @@ export function DeletePaymentButton({
   }
 
   return (
-    <form action={formAction} className="w-full space-y-3 rounded-xl border border-danger/30 bg-danger/10 p-4">
+    <form action={formAction} className="w-full space-y-3 rounded-card border border-danger/30 bg-danger/10 p-4">
       <p className="text-sm">
         Delete <strong>{paymentId}</strong> permanently? Its row is removed from the Payments sheet. The member&apos;s
         membership dates are not changed. This can&apos;t be undone.
