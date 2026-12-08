@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { AmbientBackground } from "@/components/layout/ambient-background";
 
 // Poppins is bundled in src/app/fonts (OFL-1.1) so the app never depends on
 // Google Fonts being reachable at build or dev time.
@@ -25,14 +26,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0e0e",
+  themeColor: "#080a0f",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${poppins.variable} h-full`}>
-      <body className="min-h-full bg-bg text-text">{children}</body>
+      <body className="relative isolate min-h-full text-text">
+        <AmbientBackground />
+        {children}
+      </body>
     </html>
   );
 }

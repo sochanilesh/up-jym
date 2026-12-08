@@ -27,7 +27,7 @@ export function AttendanceButton({
   label: string;
   pendingLabel: string;
   icon?: IconName;
-  variant?: "primary" | "soft" | "secondary" | "ghost" | "danger";
+  variant?: "primary" | "soft" | "softDanger" | "outline" | "secondary" | "ghost" | "danger";
   confirm?: string;
   className?: string;
 }) {

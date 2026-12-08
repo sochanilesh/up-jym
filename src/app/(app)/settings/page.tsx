@@ -77,8 +77,8 @@ export default async function SettingsPage() {
       <PageHeader title="Settings" description="System status and configuration." />
 
       <Card>
-        <CardHeader title="Connections" description="Values are read from server environment variables and are never sent to the browser." />
-        <ul className="divide-y divide-border">
+        <CardHeader title="Connections" icon="database" tone="info" description="Values are read from server environment variables and are never sent to the browser." />
+        <ul className="divide-y divide-divider">
           {checks.map((c) => (
             <li key={c.label} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
               <div>
@@ -94,7 +94,7 @@ export default async function SettingsPage() {
       </Card>
 
       <Card>
-        <CardHeader title="Gym" />
+        <CardHeader title="Gym" icon="settings" tone="primary" />
         <dl className="grid gap-4 px-5 py-4 text-sm sm:grid-cols-2">
           <div>
             <dt className="text-muted">Name</dt>

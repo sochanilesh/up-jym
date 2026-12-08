@@ -118,7 +118,7 @@ export function MemberFiles({
 
   return (
     <Card>
-      <CardHeader title="Photo & ID documents" description="Stored privately in Google Drive. Only signed-in staff can view them." />
+      <CardHeader title="Photo & ID documents" icon="idCard" tone="accent" description="Stored privately in Google Drive. Only signed-in staff can view them." />
       <div className="space-y-5 p-5">
         {driveError && <Alert tone="warning" title="Uploads are unavailable">{driveError}</Alert>}
         {error && <Alert tone="danger">{error}</Alert>}
@@ -185,12 +185,12 @@ export function MemberFiles({
         </div>
 
         {/* Documents */}
-        <div className="border-t border-border pt-5">
+        <div className="border-t border-divider pt-5">
           <p className="text-sm font-medium">ID documents</p>
           {documents.length === 0 ? (
             <p className="mt-1 text-sm text-muted">No documents uploaded yet.</p>
           ) : (
-            <ul className="mt-3 divide-y divide-border rounded-card border border-border">
+            <ul className="mt-3 divide-y divide-divider rounded-card border border-border">
               {documents.map((d) => (
                 <li key={d.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-center gap-3">

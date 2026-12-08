@@ -36,7 +36,7 @@ export function MobileNav({ brand, account }: { brand: ReactNode; account: React
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-bg/85 px-4 py-3 backdrop-blur-md lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-bg/60 px-4 py-3 backdrop-blur-xl lg:hidden">
         {brand}
         <button
           type="button"
@@ -58,7 +58,7 @@ export function MobileNav({ brand, account }: { brand: ReactNode; account: React
 
       <aside
         id="mobile-drawer"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] flex-col border-r border-border bg-surface px-4 py-5 shadow-2xl shadow-black/50 transition-transform duration-200 lg:hidden ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] flex-col border-r border-border bg-surface/90 backdrop-blur-xl px-4 py-5 shadow-2xl shadow-black/50 transition-transform duration-200 lg:hidden ${open ? "translate-x-0" : "-translate-x-full"}`}
         aria-label="Navigation"
         aria-hidden={!open}
         inert={!open}

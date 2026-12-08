@@ -2,13 +2,13 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const control = cn(
-  "w-full rounded-control border border-border bg-bg px-3.5 text-[15px] text-text placeholder:text-muted/70",
+  "w-full rounded-control border border-border bg-surface-hover px-3.5 text-[15px] text-text placeholder:text-subtle",
   "transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25",
   "disabled:opacity-60 aria-[invalid=true]:border-danger",
 );
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn(control, "h-11 read-only:bg-surface read-only:text-muted", className)} {...props} />;
+  return <input className={cn(control, "h-11 read-only:border-dashed read-only:bg-white/[0.02] read-only:text-muted", className)} {...props} />;
 }
 
 export function Select({ className, children, ...props }: ComponentProps<"select">) {

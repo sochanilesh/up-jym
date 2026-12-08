@@ -34,16 +34,18 @@ export function MemberAttendance({
       label="Check out"
       pendingLabel="Saving…"
       icon="doorOut"
-      variant="secondary"
+      variant="softDanger"
     />
   ) : member.manualStatus === "inactive" ? null : (
-    <AttendanceButton action={checkInAction.bind(null, member.id)} returnTo={returnTo} label="Check in" pendingLabel="Saving…" icon="doorIn" />
+    <AttendanceButton action={checkInAction.bind(null, member.id)} returnTo={returnTo} label="Check in" pendingLabel="Saving…" icon="doorIn" variant="soft" />
   );
 
   return (
     <Card>
       <CardHeader
         title="Attendance"
+        icon="attendance"
+        tone="info"
         description={
           error ??
           (inside
@@ -55,7 +57,7 @@ export function MemberAttendance({
       {error ? null : visits.length === 0 ? (
         <EmptyState icon="attendance" title="No visits yet" description="Check-ins for this member will appear here." />
       ) : (
-        <ul className="divide-y divide-border">
+        <ul className="divide-y divide-divider">
           {visits.slice(0, SHOWN).map((v) => (
             <li key={v.id} className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
               <span className="font-medium">{formatDate(v.date)}</span>

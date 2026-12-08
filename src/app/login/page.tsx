@@ -33,7 +33,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           </h1>
         </div>
 
-        <div className="rounded-card border border-border bg-surface p-6 shadow-2xl shadow-black/40 sm:p-7">
+        <div className="glass rounded-card p-6 shadow-2xl shadow-black/40 sm:p-7">
           <LoginForm next={typeof next === "string" ? next : undefined} />
         </div>
 

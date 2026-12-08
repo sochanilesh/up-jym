@@ -3,9 +3,9 @@ import { cn } from "@/lib/cn";
 import type { IconName } from "./icon";
 import { IconCircle, type IconTone } from "./icon-circle";
 
-/** Borderless dark panel: it stands out from the page by shade only. */
+/** Primary panel: frosted glass over the ambient background. */
 export function Card({ className, ...props }: ComponentProps<"section">) {
-  return <section className={cn("rounded-card bg-surface", className)} {...props} />;
+  return <section className={cn("glass rounded-card", className)} {...props} />;
 }
 
 export function CardHeader({
@@ -23,7 +23,7 @@ export function CardHeader({
   tone?: IconTone;
 }) {
   return (
-    <header className="flex items-center justify-between gap-4 px-5 pb-3 pt-5">
+    <header className="flex items-center justify-between gap-4 rounded-t-card border-b border-divider bg-white/[0.025] px-5 py-4">
       <div className="flex min-w-0 items-center gap-3">
         {icon && <IconCircle icon={icon} tone={tone} />}
         <div className="min-w-0">
@@ -38,4 +38,17 @@ export function CardHeader({
 
 export function CardBody({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("p-5", className)} {...props} />;
+}
+
+/** Bottom band matching the header: notes, "more" links or actions. */
+export function CardFooter({ className, ...props }: ComponentProps<"footer">) {
+  return (
+    <footer
+      className={cn(
+        "flex flex-wrap items-center gap-3 rounded-b-card border-t border-divider bg-white/[0.025] px-5 py-3.5 text-sm text-muted",
+        className,
+      )}
+      {...props}
+    />
+  );
 }

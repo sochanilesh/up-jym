@@ -23,7 +23,7 @@ export default async function NewPaymentPage(props: PageProps<"/fees/new">) {
   const backHref = memberParam ? `/members/${encodeURIComponent(memberParam)}` : "/fees";
 
   const shell = (body: React.ReactNode) => (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="space-y-6">
       <BackLink href={backHref}>{memberParam ? "Member" : "Fees"}</BackLink>
       <PageHeader title="Record payment" description="A payment ID is created automatically when you save." />
       {body}

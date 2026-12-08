@@ -15,6 +15,8 @@ export function MemberFees({ memberId, payments, error }: { memberId: string; pa
     <Card>
       <CardHeader
         title="Fees"
+        icon="wallet"
+        tone="warning"
         description={error ?? (balance > 0 ? `${formatInr(balance)} unpaid` : undefined)}
         action={
           <LinkButton
@@ -29,7 +31,7 @@ export function MemberFees({ memberId, payments, error }: { memberId: string; pa
       {error ? null : payments.length === 0 ? (
         <EmptyState icon="fees" title="No fees recorded" description="Record this member's first payment to start tracking fees." />
       ) : (
-        <ul className="divide-y divide-border">
+        <ul className="divide-y divide-divider">
           {payments.map((p) => (
             <li key={p.id}>
               <Link href={`/fees/${p.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3.5 hover:bg-surface-hover">
@@ -37,7 +39,7 @@ export function MemberFees({ memberId, payments, error }: { memberId: string; pa
                   <p className="text-sm font-semibold">
                     {p.plan} · {formatDate(p.periodStart)} – {formatDate(p.periodEnd)}
                   </p>
-                  <p className="tabular text-xs text-muted">
+                  <p className="tabular text-xs text-subtle">
                     {p.id} · {formatInr(p.amountPaid)} of {formatInr(p.amountDue)}
                     {p.paymentDate ? ` · ${formatDate(p.paymentDate)}` : ""}
                   </p>

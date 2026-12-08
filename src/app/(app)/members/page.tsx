@@ -8,11 +8,13 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
+import { FilterPills } from "@/components/ui/filter-pills";
+import { tableBody, tableHead, tableRow, tableTh } from "@/components/ui/table";
+import { MemberAvatar } from "@/components/members/member-avatar";
 import { PageHeader } from "@/components/ui/page-header";
 import { requireAdmin } from "@/lib/auth/session";
 import { listMembers, type Member } from "@/lib/data/members";
 import { SheetsError, isSheetsConfigured } from "@/lib/google/sheets";
-import { cn } from "@/lib/cn";
 import { formatDate, formatPhone, memberMatches, type MemberStatus } from "@/lib/membership";
 
 export const metadata: Metadata = { title: "Members" };
@@ -71,6 +73,7 @@ export default async function MembersPage(props: PageProps<"/members">) {
     FILTERS.map((f) => [f.value, f.value === "all" ? searched.length : searched.filter((m) => m.status === f.value).length]),
   ) as Record<(typeof FILTERS)[number]["value"], number>;
   const shown = status === "all" ? searched : searched.filter((m) => m.status === status);
+  const photo = (m: Member) => (m.photoFileId ? `/api/members/${m.id}/files/${m.photoFileId}` : null);
 
   const href = (s: string) => {
     const p = new URLSearchParams();
@@ -86,14 +89,14 @@ export default async function MembersPage(props: PageProps<"/members">) {
 
       {deleted && <Alert tone="success">Member {deleted} was deleted.</Alert>}
 
-      <Card className="space-y-4 p-4 sm:p-5">
-        <form role="search" action="/members" className="flex gap-2">
+      <Card className="flex flex-col gap-3 p-4 sm:p-5 xl:flex-row xl:items-center">
+        <form role="search" action="/members" className="flex flex-1 gap-2">
           {status !== "all" && <input type="hidden" name="status" value={status} />}
           <label htmlFor="q" className="sr-only">
             Search members
           </label>
           <div className="relative flex-1">
-            <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+            <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
             <Input id="q" name="q" defaultValue={q} placeholder="Search by name, phone or member ID" className="pl-10" />
           </div>
           <Button type="submit" variant="secondary" className="h-11">
@@ -101,24 +104,16 @@ export default async function MembersPage(props: PageProps<"/members">) {
           </Button>
         </form>
 
-        <nav aria-label="Filter by status" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-          {FILTERS.map((f) => (
-            <Link
-              key={f.value}
-              href={href(f.value)}
-              aria-current={status === f.value ? "page" : undefined}
-              className={cn(
-                "inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-                status === f.value
-                  ? "border-primary bg-primary text-primary-ink"
-                  : "border-border text-muted hover:bg-surface-hover hover:text-text",
-              )}
-            >
-              {f.label}
-              <span className="tabular text-xs opacity-80">{counts[f.value]}</span>
-            </Link>
-          ))}
-        </nav>
+        <FilterPills
+          label="Filter by status"
+          items={FILTERS.map((f) => ({
+            href: href(f.value),
+            label: f.label,
+            count: counts[f.value],
+            active: status === f.value,
+            tone: f.value === "expired" ? "danger" : f.value === "expiring" ? "warning" : undefined,
+          }))}
+        />
       </Card>
 
       {shown.length === 0 ? (
@@ -149,23 +144,28 @@ export default async function MembersPage(props: PageProps<"/members">) {
         <Card className="overflow-hidden">
           {/* Desktop / tablet table */}
           <table className="hidden w-full text-left text-sm md:table">
-            <thead className="border-b border-border text-xs uppercase tracking-wide text-muted">
+            <thead className={tableHead}>
               <tr>
-                <th scope="col" className="px-5 py-3 font-semibold">Member</th>
-                <th scope="col" className="px-5 py-3 font-semibold">Phone</th>
-                <th scope="col" className="px-5 py-3 font-semibold">Plan</th>
-                <th scope="col" className="px-5 py-3 font-semibold">Valid until</th>
-                <th scope="col" className="px-5 py-3 font-semibold">Status</th>
+                <th scope="col" className={tableTh}>Member</th>
+                <th scope="col" className={tableTh}>Phone</th>
+                <th scope="col" className={tableTh}>Plan</th>
+                <th scope="col" className={tableTh}>Valid until</th>
+                <th scope="col" className={tableTh}>Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody className={tableBody}>
               {shown.map((m) => (
-                <tr key={m.id} className="group relative transition-colors hover:bg-surface-hover">
-                  <td className="px-5 py-3.5">
-                    <Link href={`/members/${m.id}`} className="font-semibold after:absolute after:inset-0">
-                      {m.name}
-                    </Link>
-                    <p className="tabular text-xs text-muted">{m.id}</p>
+                <tr key={m.id} className={`group relative ${tableRow}`}>
+                  <td className="px-5 py-3">
+                    <div className="flex items-center gap-3">
+                      <MemberAvatar id={m.id} name={m.name} photoUrl={photo(m)} />
+                      <div className="min-w-0">
+                        <Link href={`/members/${m.id}`} className="font-semibold after:absolute after:inset-0 group-hover:text-primary">
+                          {m.name}
+                        </Link>
+                        <p className="tabular text-xs text-subtle">{m.id}</p>
+                      </div>
+                    </div>
                   </td>
                   <td className="tabular px-5 py-3.5 text-muted">{formatPhone(m.phone)}</td>
                   <td className="px-5 py-3.5">{m.plan}</td>
@@ -179,13 +179,14 @@ export default async function MembersPage(props: PageProps<"/members">) {
           </table>
 
           {/* Mobile list */}
-          <ul className="divide-y divide-border md:hidden">
+          <ul className="divide-y divide-divider md:hidden">
             {shown.map((m) => (
               <li key={m.id}>
                 <Link href={`/members/${m.id}`} className="flex items-center gap-3 px-4 py-3.5 hover:bg-surface-hover">
+                  <MemberAvatar id={m.id} name={m.name} photoUrl={photo(m)} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold">{m.name}</p>
-                    <p className="tabular text-xs text-muted">
+                    <p className="tabular text-xs text-subtle">
                       {m.id} · {formatPhone(m.phone)}
                     </p>
                     <p className="mt-0.5 text-xs text-muted">

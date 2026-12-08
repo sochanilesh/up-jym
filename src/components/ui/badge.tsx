@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 export type BadgeTone = "neutral" | "primary" | "success" | "warning" | "danger" | "info" | "accent";
 
 const tones: Record<BadgeTone, string> = {
-  neutral: "bg-white/[0.06] text-muted",
+  neutral: "bg-white/[0.05] text-muted ring-1 ring-inset ring-white/[0.06]",
   primary: "bg-primary/15 text-primary",
   success: "bg-success/15 text-success",
   warning: "bg-warning/15 text-warning",
@@ -34,7 +34,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-semibold",
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold",
         tones[tone],
         className,
       )}

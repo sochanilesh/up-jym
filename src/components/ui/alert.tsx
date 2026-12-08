@@ -28,7 +28,7 @@ export function Alert({
   return (
     <div
       role={tone === "danger" ? "alert" : "status"}
-      className={cn("flex flex-col gap-3 rounded-card border px-4 py-3 text-sm sm:flex-row sm:items-center", t.box, className)}
+      className={cn("flex flex-col gap-3 rounded-card border px-4 py-3 text-sm backdrop-blur-md sm:flex-row sm:items-center", t.box, className)}
     >
       <div className="flex flex-1 gap-3">
         <Icon name={t.icon} className="mt-0.5 h-4 w-4 shrink-0" />

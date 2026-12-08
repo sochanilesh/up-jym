@@ -8,7 +8,7 @@ export function AppShell({ username, children }: { username: string; children: R
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[264px_1fr]">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col bg-surface px-4 py-6 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh flex-col rounded-none border-y-0 border-l-0 glass px-4 py-6 lg:flex">
         <div className="mb-10 px-1">
           <Brand />
         </div>

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FeeStatusBadge } from "@/components/fees/fee-badges";
-import { ReminderList } from "@/components/fees/reminder-list";
+import { ReminderGrid } from "@/components/fees/reminder-grid";
 import { SheetsUnavailable } from "@/components/members/sheets-unavailable";
 import { Alert } from "@/components/ui/alert";
 import { Button, LinkButton } from "@/components/ui/button";
-import { Card, CardHeader } from "@/components/ui/card";
+import { Card, CardFooter, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
+import { FilterPills } from "@/components/ui/filter-pills";
+import { tableBody, tableHead, tableRow, tableTh } from "@/components/ui/table";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
 import { requireAdmin } from "@/lib/auth/session";
@@ -16,7 +18,6 @@ import { listMembers } from "@/lib/data/members";
 import { buildReminders, listPayments, type FeeReminder, type Payment } from "@/lib/data/payments";
 import { REMINDER_WINDOW_DAYS, formatInr, type FeeStatus } from "@/lib/fees";
 import { SheetsError, isSheetsConfigured } from "@/lib/google/sheets";
-import { cn } from "@/lib/cn";
 import { formatDate, todayIso } from "@/lib/membership";
 
 export const metadata: Metadata = { title: "Fees" };
@@ -72,10 +73,14 @@ export default async function FeesPage(props: PageProps<"/fees">) {
   let payments: Payment[];
   let reminders: FeeReminder[];
   let currentName: Map<string, string>;
+  let photos: Record<string, string | null>;
   try {
     const [members, all] = await Promise.all([listMembers(), listPayments()]);
     // Show members' current names (they may have been edited since the fee was recorded).
     currentName = new Map(members.map((m) => [m.id, m.name]));
+    photos = Object.fromEntries(
+      members.map((m) => [m.id, m.photoFileId ? `/api/members/${m.id}/files/${m.photoFileId}` : null]),
+    );
     payments = all.map((p) => ({ ...p, memberName: currentName.get(p.memberId) ?? p.memberName }));
     reminders = buildReminders(members, all, todayIso());
   } catch (err) {
@@ -123,49 +128,39 @@ export default async function FeesPage(props: PageProps<"/fees">) {
       <Card>
         <CardHeader
           title="Reminders"
+          icon="wallet"
+          tone="warning"
           description={`Overdue fees, fees due today and renewals in the next ${REMINDER_WINDOW_DAYS} days. Inactive members are not included.`}
         />
         {reminders.length === 0 ? (
           <EmptyState icon="check" title="All caught up" description="No fees are overdue or due in the next week." />
         ) : (
-          <ReminderList reminders={reminders} />
+          <div className="p-5">
+            <ReminderGrid reminders={reminders} photos={photos} />
+          </div>
         )}
       </Card>
 
       <Card>
-        <CardHeader title="Payment records" description="Every fee recorded, newest first." />
-        <div className="space-y-4 border-b border-border p-4 sm:p-5">
-          <form role="search" action="/fees" className="flex gap-2">
+        <CardHeader title="Payment records" icon="fees" tone="primary" description="Every fee recorded, newest first." />
+        <div className="flex flex-col gap-3 border-b border-divider p-4 sm:p-5 xl:flex-row xl:items-center">
+          <form role="search" action="/fees" className="flex flex-1 gap-2">
             {status !== "all" && <input type="hidden" name="status" value={status} />}
             <label htmlFor="q" className="sr-only">
               Search payments
             </label>
             <div className="relative flex-1">
-              <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+              <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
               <Input id="q" name="q" defaultValue={q} placeholder="Search by member name, member ID or payment ID" className="pl-10" />
             </div>
             <Button type="submit" variant="secondary" className="h-11">
               Search
             </Button>
           </form>
-          <nav aria-label="Filter by payment status" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-            {FILTERS.map((f) => (
-              <Link
-                key={f.value}
-                href={href(f.value)}
-                aria-current={status === f.value ? "page" : undefined}
-                className={cn(
-                  "inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-                  status === f.value
-                    ? "border-primary bg-primary text-primary-ink"
-                    : "border-border text-muted hover:bg-surface-hover hover:text-text",
-                )}
-              >
-                {f.label}
-                <span className="tabular text-xs opacity-80">{counts[f.value]}</span>
-              </Link>
-            ))}
-          </nav>
+          <FilterPills
+            label="Filter by payment status"
+            items={FILTERS.map((f) => ({ href: href(f.value), label: f.label, count: counts[f.value], active: status === f.value }))}
+          />
         </div>
 
         {shown.length === 0 ? (
@@ -193,23 +188,23 @@ export default async function FeesPage(props: PageProps<"/fees">) {
         ) : (
           <>
             <table className="hidden w-full text-left text-sm md:table">
-              <thead className="border-b border-border text-xs uppercase tracking-wide text-muted">
+              <thead className={tableHead}>
                 <tr>
-                  <th scope="col" className="px-5 py-3 font-semibold">Member</th>
-                  <th scope="col" className="px-5 py-3 font-semibold">Period</th>
-                  <th scope="col" className="px-5 py-3 text-right font-semibold">Fee</th>
-                  <th scope="col" className="px-5 py-3 text-right font-semibold">Paid</th>
-                  <th scope="col" className="px-5 py-3 font-semibold">Status</th>
+                  <th scope="col" className={tableTh}>Member</th>
+                  <th scope="col" className={tableTh}>Period</th>
+                  <th scope="col" className={`${tableTh} text-right`}>Fee</th>
+                  <th scope="col" className={`${tableTh} text-right`}>Paid</th>
+                  <th scope="col" className={tableTh}>Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className={tableBody}>
                 {shown.map((p) => (
-                  <tr key={p.id} className="relative transition-colors hover:bg-surface-hover">
+                  <tr key={p.id} className={`group relative ${tableRow}`}>
                     <td className="px-5 py-3.5">
-                      <Link href={`/fees/${p.id}`} className="font-semibold after:absolute after:inset-0">
+                      <Link href={`/fees/${p.id}`} className="font-semibold after:absolute after:inset-0 group-hover:text-primary">
                         {p.memberName}
                       </Link>
-                      <p className="tabular text-xs text-muted">
+                      <p className="tabular text-xs text-subtle">
                         {p.id} · {p.memberId}
                         {!currentName.has(p.memberId) && " · member deleted"}
                       </p>
@@ -231,13 +226,13 @@ export default async function FeesPage(props: PageProps<"/fees">) {
               </tbody>
             </table>
 
-            <ul className="divide-y divide-border md:hidden">
+            <ul className="divide-y divide-divider md:hidden">
               {shown.map((p) => (
                 <li key={p.id}>
                   <Link href={`/fees/${p.id}`} className="flex items-center gap-3 px-4 py-3.5 hover:bg-surface-hover">
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{p.memberName}</p>
-                      <p className="tabular text-xs text-muted">
+                      <p className="tabular text-xs text-subtle">
                         {p.id} · {p.plan}
                       </p>
                       <p className="tabular mt-0.5 text-xs text-muted">
@@ -250,9 +245,9 @@ export default async function FeesPage(props: PageProps<"/fees">) {
               ))}
             </ul>
             {filtered.length > shown.length && (
-              <p className="border-t border-border px-5 py-3 text-center text-xs text-muted">
+              <CardFooter className="justify-center text-xs">
                 Showing the latest {shown.length} of {filtered.length}. Search to find older records.
-              </p>
+              </CardFooter>
             )}
           </>
         )}

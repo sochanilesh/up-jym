@@ -24,7 +24,7 @@ export default async function EditMemberPage(props: PageProps<"/members/[id]/edi
   if (!member) notFound();
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="space-y-6">
       <BackLink href={`/members/${member.id}`}>{member.name}</BackLink>
       <PageHeader title="Edit member" description={member.id} />
       <MemberForm

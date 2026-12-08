@@ -5,6 +5,7 @@ import { AttendanceNotice } from "@/components/attendance/attendance-notice";
 import { LiveRefresh } from "@/components/live/live-refresh";
 import { VisitList } from "@/components/attendance/visit-list";
 import { MemberStatusBadge } from "@/components/members/status-badge";
+import { MemberAvatar } from "@/components/members/member-avatar";
 import { SheetsUnavailable } from "@/components/members/sheets-unavailable";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -44,7 +45,7 @@ export default async function AttendancePage(props: PageProps<"/attendance">) {
     <PageHeader
       title="Attendance"
       description={isToday ? `Check members in and out · Today, ${formatDate(today)}` : `History for ${formatDate(date)}`}
-      actions={isToday ? <LiveRefresh /> : undefined}
+      actions={isToday ? <LiveRefresh label="Live status" /> : undefined}
     />
   );
 
@@ -93,14 +94,14 @@ export default async function AttendancePage(props: PageProps<"/attendance">) {
 
       {isToday && (
         <Card>
-          <CardHeader title="Check in" description="Search by name, phone number or member ID." />
+          <CardHeader title="Check in" icon="doorIn" tone="primary" description="Search by name, phone number or member ID." />
           <div className="p-4 sm:p-5">
             <form role="search" action="/attendance" className="flex gap-2">
               <label htmlFor="q" className="sr-only">
                 Find a member
               </label>
               <div className="relative flex-1">
-                <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
                 <Input id="q" name="q" defaultValue={q} placeholder="e.g. Rahul, 98765 or BFG-0001" className="pl-10" autoFocus={!q} />
               </div>
               <Button type="submit" variant="secondary" className="h-11">
@@ -113,16 +114,17 @@ export default async function AttendancePage(props: PageProps<"/attendance">) {
             (results.length === 0 ? (
               <EmptyState icon="search" title="No members match" description="Try a different name, phone number or member ID." />
             ) : (
-              <ul className="divide-y divide-border border-t border-border">
+              <ul className="divide-y divide-divider border-t border-divider">
                 {results.map((m) => {
                   const inside = openVisit(visits, m.id, today);
                   return (
-                    <li key={m.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
+                    <li key={m.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 transition-colors hover:bg-surface-hover">
+                      <MemberAvatar id={m.id} name={m.name} photoUrl={m.photoFileId ? `/api/members/${m.id}/files/${m.photoFileId}` : null} />
                       <div className="min-w-0 flex-1">
                         <Link href={`/members/${m.id}`} className="block truncate font-semibold hover:text-primary">
                           {m.name}
                         </Link>
-                        <p className="tabular text-xs text-muted">
+                        <p className="tabular text-xs text-subtle">
                           {m.id} · {formatPhone(m.phone)}
                           {inside && ` · inside since ${formatTime(inside.checkIn)}`}
                         </p>
@@ -135,7 +137,7 @@ export default async function AttendancePage(props: PageProps<"/attendance">) {
                           label="Check out"
                           pendingLabel="Saving…"
                           icon="doorOut"
-                          variant="secondary"
+                          variant="softDanger"
                         />
                       ) : m.manualStatus === "inactive" ? (
                         <span className="text-xs text-muted">Inactive</span>
@@ -146,6 +148,7 @@ export default async function AttendancePage(props: PageProps<"/attendance">) {
                           label="Check in"
                           pendingLabel="Saving…"
                           icon="doorIn"
+                          variant="soft"
                         />
                       )}
                     </li>
@@ -163,7 +166,7 @@ export default async function AttendancePage(props: PageProps<"/attendance">) {
 
       {isToday && (
         <Card>
-          <CardHeader title="Inside now" description="Members checked in and not yet checked out." />
+          <CardHeader title="Inside now" icon="userCheck" tone="accent" description="Members checked in and not yet checked out." />
           {day.inside.length === 0 ? (
             <EmptyState icon="userCheck" title="Nobody is inside" description="Search for a member above to check them in." />
           ) : (
@@ -173,8 +176,8 @@ export default async function AttendancePage(props: PageProps<"/attendance">) {
       )}
 
       <Card>
-        <CardHeader title={isToday ? "Today's visits" : "Visits"} description="Newest check-in first." />
-        <form action="/attendance" className="flex flex-wrap items-end gap-2 border-b border-border p-4 sm:p-5">
+        <CardHeader title={isToday ? "Today's visits" : "Visits"} icon="attendance" tone="info" description="Newest check-in first." />
+        <form action="/attendance" className="flex flex-wrap items-end gap-2 border-b border-divider p-4 sm:p-5">
           <div className="space-y-1.5">
             <label htmlFor="date" className="block text-sm font-medium">
               Day

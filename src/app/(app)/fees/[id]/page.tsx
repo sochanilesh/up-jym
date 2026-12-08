@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -70,12 +71,12 @@ export default async function PaymentPage(props: PageProps<"/fees/[id]">) {
   const balanceDays = isIsoDate(payment.balanceDueBy) ? daysBetween(today, payment.balanceDueBy) : null;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="space-y-6">
       <BackLink href="/fees">Fees</BackLink>
 
       {saved && <Alert tone={saved.tone}>{saved.text}</Alert>}
 
-      <Card className="p-5 sm:p-6">
+      <Card className="card-wash p-5 sm:p-6" style={{ "--wash": "#a3e635" } as CSSProperties}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -98,8 +99,8 @@ export default async function PaymentPage(props: PageProps<"/fees/[id]">) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader title="Period" />
-          <dl className="divide-y divide-border">
+          <CardHeader title="Period" icon="clock" tone="info" />
+          <dl className="divide-y divide-divider">
             <Row label="Plan">{payment.plan || "—"}</Row>
             <Row label="From">{formatDate(payment.periodStart)}</Row>
             <Row label="Until">{formatDate(payment.periodEnd)}</Row>
@@ -108,8 +109,8 @@ export default async function PaymentPage(props: PageProps<"/fees/[id]">) {
         </Card>
 
         <Card>
-          <CardHeader title="Payment" />
-          <dl className="divide-y divide-border">
+          <CardHeader title="Payment" icon="fees" tone="primary" />
+          <dl className="divide-y divide-divider">
             <Row label="Fee">
               <span className="tabular">{formatInr(payment.amountDue)}</span>
             </Row>
@@ -137,14 +138,14 @@ export default async function PaymentPage(props: PageProps<"/fees/[id]">) {
 
       {payment.balance > 0 && memberExists && (
         <Card>
-          <CardHeader title="Collect balance" description={`${formatInr(payment.balance)} is still due on this fee.`} />
+          <CardHeader title="Collect balance" icon="wallet" tone="warning" description={`${formatInr(payment.balance)} is still due on this fee.`} />
           <CollectForm action={collectBalanceAction.bind(null, payment.id)} balance={payment.balance} today={today} />
         </Card>
       )}
 
       {payment.notes && (
         <Card>
-          <CardHeader title="Notes" />
+          <CardHeader title="Notes" icon="edit" tone="neutral" />
           <p className="whitespace-pre-line px-5 py-4 text-sm">{payment.notes}</p>
         </Card>
       )}

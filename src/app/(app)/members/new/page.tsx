@@ -15,7 +15,7 @@ export default async function NewMemberPage() {
   const today = todayIso();
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="space-y-6">
       <BackLink href="/members">Members</BackLink>
       <PageHeader title="Add member" description="A member ID is created automatically when you save." />
       {!isSheetsConfigured() ? (

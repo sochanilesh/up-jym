@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Spinner } from "./spinner";
 
-type Variant = "primary" | "soft" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "soft" | "softDanger" | "outline" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const base =
@@ -12,8 +12,12 @@ const base =
 const variants: Record<Variant, string> = {
   primary: "bg-primary text-primary-ink shadow-md shadow-primary/20 hover:bg-primary-hover",
   /* Lime text on 10% lime; turns solid lime with dark text on hover. */
-  soft: "bg-primary/10 text-primary hover:bg-primary hover:text-primary-ink",
-  secondary: "bg-surface-hover text-text hover:bg-[#2f2f2f]",
+  soft: "bg-primary/15 text-primary hover:bg-primary hover:text-primary-ink",
+  /* Same idea in red: red text on 15% red; solid red with dark text on hover. */
+  softDanger: "bg-danger/15 text-[#f87171] hover:bg-danger hover:text-primary-ink",
+  /* Lime outline; fills solid lime on hover. */
+  outline: "border border-primary/45 text-primary hover:border-primary hover:bg-primary hover:text-primary-ink",
+  secondary: "border border-border bg-surface-hover text-text hover:bg-surface-raised",
   ghost: "text-muted hover:bg-surface-hover hover:text-text",
   danger: "bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25",
 };

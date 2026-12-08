@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -11,7 +12,7 @@ import { MemberStatusBadge } from "@/components/members/status-badge";
 import { SheetsUnavailable } from "@/components/members/sheets-unavailable";
 import { Alert } from "@/components/ui/alert";
 import { LinkButton } from "@/components/ui/button";
-import { Card, CardHeader } from "@/components/ui/card";
+import { Card, CardBody, CardFooter, CardHeader } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { requireAdmin } from "@/lib/auth/session";
 import { getMember, type Member } from "@/lib/data/members";
@@ -101,19 +102,19 @@ export default async function MemberPage(props: PageProps<"/members/[id]">) {
     .join("");
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="space-y-6">
       <BackLink href="/members">Members</BackLink>
 
       {saved && <Alert tone="success">{saved}</Alert>}
       <AttendanceNotice params={sp} members={[member]} />
 
-      <Card className="p-5 sm:p-6">
+      <Card className="card-wash p-5 sm:p-6" style={{ "--wash": "#a3e635" } as CSSProperties}>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           {photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- private, auth-checked file
-            <img src={photoUrl} alt="" className="h-16 w-16 shrink-0 rounded-card border border-border object-cover" />
+            <img src={photoUrl} alt="" className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-1 ring-white/10" />
           ) : (
-            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-card bg-primary/12 font-display text-2xl font-bold text-primary">
+            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-primary/15 font-display text-2xl font-bold text-primary ring-1 ring-inset ring-primary/20">
               {initials || "?"}
             </span>
           )}
@@ -139,8 +140,8 @@ export default async function MemberPage(props: PageProps<"/members/[id]">) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader title="Membership" />
-          <dl className="divide-y divide-border">
+          <CardHeader title="Membership" icon="idCard" tone="primary" />
+          <dl className="divide-y divide-divider">
             <Row label="Plan">{member.plan}</Row>
             <Row label="Start date">{formatDate(member.startDate)}</Row>
             <Row label="Valid until">
@@ -154,8 +155,8 @@ export default async function MemberPage(props: PageProps<"/members/[id]">) {
         </Card>
 
         <Card>
-          <CardHeader title="Contact" />
-          <dl className="divide-y divide-border">
+          <CardHeader title="Contact" icon="phone" tone="info" />
+          <dl className="divide-y divide-divider">
             <Row label="Mobile">
               <span className="tabular">{formatPhone(member.phone)}</span>
             </Row>
@@ -181,7 +182,7 @@ export default async function MemberPage(props: PageProps<"/members/[id]">) {
 
       {member.notes && (
         <Card>
-          <CardHeader title="Notes" />
+          <CardHeader title="Notes" icon="edit" tone="neutral" />
           <p className="whitespace-pre-line px-5 py-4 text-sm">{member.notes}</p>
         </Card>
       )}
@@ -194,12 +195,14 @@ export default async function MemberPage(props: PageProps<"/members/[id]">) {
         driveError={driveError}
       />
 
-      <Card className="p-5">
-        <h2 className="font-semibold">Delete member</h2>
-        <p className="mt-1 text-sm text-muted">Removes this member&apos;s row from Google Sheets and moves their photo and documents to the Google Drive trash.</p>
-        <div className="mt-4">
+      <Card className="card-wash" style={{ "--wash": "#ef4444" } as CSSProperties}>
+        <CardHeader title="Delete member" icon="trash" tone="danger" />
+        <CardBody className="text-sm text-muted">
+          Removes this member&apos;s row from Google Sheets and moves their photo and documents to the Google Drive trash.
+        </CardBody>
+        <CardFooter className="justify-end">
           <DeleteMemberButton name={member.name} action={deleteMemberAction.bind(null, member.id)} />
-        </div>
+        </CardFooter>
       </Card>
     </div>
   );

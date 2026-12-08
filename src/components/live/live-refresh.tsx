@@ -9,7 +9,7 @@ import { useEffect } from "react";
  * search boxes and filters is kept, because client state survives a refresh.
  * Shows a small "Live" pill.
  */
-export function LiveRefresh({ seconds = 30 }: { seconds?: number }) {
+export function LiveRefresh({ seconds = 30, label = "Live" }: { seconds?: number; label?: string }) {
   const router = useRouter();
 
   useEffect(() => {
@@ -35,11 +35,11 @@ export function LiveRefresh({ seconds = 30 }: { seconds?: number }) {
 
   return (
     <span
-      className="inline-flex items-center gap-2 rounded-full bg-success/10 px-3 py-1 text-xs font-semibold text-success"
+      className="inline-flex items-center gap-2 rounded-full bg-success/15 px-3 py-1 ring-1 ring-inset ring-success/20 text-xs font-semibold text-success"
       title={`Updates automatically every ${seconds} seconds`}
     >
       <span className="live-dot h-2 w-2 rounded-full bg-success" aria-hidden />
-      Live
+      {label}
     </span>
   );
 }

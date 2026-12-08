@@ -61,3 +61,9 @@ export function minutesBetween(fromHhmm: string, toHhmm: string, dayGap = 0): nu
   if (a === null || b === null) return null;
   return dayGap * 1440 + b - a;
 }
+
+/** 17 → "5 PM" (hour of day, 24-hour). */
+export function hourLabel(h: number): string {
+  const suffix = h < 12 || h === 24 ? "AM" : "PM";
+  return `${h % 12 === 0 ? 12 : h % 12} ${suffix}`;
+}

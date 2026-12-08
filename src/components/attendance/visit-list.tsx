@@ -24,18 +24,18 @@ export function VisitList({
 }) {
   const now = nowTime();
   return (
-    <ul className="divide-y divide-border">
+    <ul className="divide-y divide-divider">
       {visits.map((v) => {
         const open = !v.checkOut;
         const openToday = open && v.date === today;
         const soFar = openToday ? minutesBetween(v.checkIn, now) : null;
         return (
-          <li key={v.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
+          <li key={v.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 transition-colors hover:bg-surface-hover">
             <div className="min-w-0 flex-1">
               <Link href={`/members/${v.memberId}`} className="block truncate font-semibold hover:text-primary">
                 {v.memberName}
               </Link>
-              <p className="tabular text-xs text-muted">
+              <p className="tabular text-xs text-subtle">
                 {formatTime(v.checkIn)} → {open ? (openToday ? "inside" : "no check-out") : formatTime(v.checkOut)}
                 {!compact && <> · {v.memberId}</>}
                 {open ? (soFar !== null && soFar >= 0 ? ` · ${formatDuration(soFar)} so far` : "") : ` · ${formatDuration(v.durationMin)}`}
@@ -50,7 +50,7 @@ export function VisitList({
                   label="Check out"
                   pendingLabel="Saving…"
                   icon="doorOut"
-                  variant="secondary"
+                  variant="softDanger"
                 />
               </>
             ) : open ? (

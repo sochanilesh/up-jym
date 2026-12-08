@@ -5,9 +5,13 @@ import { useActionState, useState } from "react";
 import type { PaymentFormState } from "@/app/(app)/fees/actions";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonClasses } from "@/components/ui/button";
-import { Card, CardHeader } from "@/components/ui/card";
+import { Card, CardFooter, CardHeader } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
 import { Field, Input, Select, Textarea } from "@/components/ui/input";
-import { PAYMENT_METHODS, formatInr, parseAmount } from "@/lib/fees";
+import { FeeStatusBadge } from "@/components/fees/fee-badges";
+import { MemberAvatar } from "@/components/members/member-avatar";
+import { FormSummary } from "@/components/ui/form-summary";
+import { PAYMENT_METHODS, feeStatus, formatInr, parseAmount } from "@/lib/fees";
 import { PLANS, addDays, computeExpiry, formatDate, isIsoDate, planMonths } from "@/lib/membership";
 
 export type PaymentFormMember = {
@@ -105,154 +109,194 @@ export function PaymentForm({
   }
 
   return (
-    <form action={formAction} className="space-y-6" noValidate>
-      {state.error && <Alert tone="danger" title="Couldn't save">{state.error}</Alert>}
-      {Object.keys(e).length > 0 && <Alert tone="danger">Please fix the highlighted fields below.</Alert>}
+    <form action={formAction} className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start" noValidate>
+      <div className="min-w-0 space-y-6">
+        {state.error && <Alert tone="danger" title="Couldn't save">{state.error}</Alert>}
+        {Object.keys(e).length > 0 && <Alert tone="danger">Please fix the highlighted fields below.</Alert>}
 
-      <Card>
-        <CardHeader title="Member & period" description="The period end is calculated from the plan and start date." />
-        <div className="grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="sm:col-span-2 lg:col-span-3">
-            <Field label="Member" htmlFor="memberId" error={e.memberId}>
-              <Select id="memberId" name="memberId" value={memberId} onChange={(ev) => chooseMember(ev.target.value)} {...err("memberId")}>
-                <option value="" disabled>
-                  Choose a member…
-                </option>
-                {members.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.name} · {m.id}
+        <Card>
+          <CardHeader title="Member & period" icon="members" tone="info" description="The period end is calculated from the plan and start date." />
+          <div className="grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="sm:col-span-2 lg:col-span-3">
+              <Field label="Member" htmlFor="memberId" error={e.memberId}>
+                <Select id="memberId" name="memberId" value={memberId} onChange={(ev) => chooseMember(ev.target.value)} {...err("memberId")}>
+                  <option value="" disabled>
+                    Choose a member…
                   </option>
-                ))}
-              </Select>
-            </Field>
-          </div>
-          <Field label="Plan" htmlFor="plan" error={e.plan}>
-            <Select id="plan" name="plan" value={plan} onChange={(ev) => choosePlan(ev.target.value)} {...err("plan")}>
-              {PLANS.map((p) => (
-                <option key={p.value} value={p.value}>
-                  {p.value}
-                  {p.months ? ` (${p.months} month${p.months > 1 ? "s" : ""})` : ""}
-                </option>
-              ))}
-            </Select>
-          </Field>
-          <Field label="Period start" htmlFor="periodStart" error={e.periodStart}>
-            <Input
-              id="periodStart"
-              name="periodStart"
-              type="date"
-              value={periodStart}
-              onChange={(ev) => setPeriodStart(ev.target.value)}
-              {...err("periodStart")}
-            />
-          </Field>
-          <Field
-            label="Period end"
-            htmlFor="periodEnd"
-            error={e.periodEnd}
-            hint={months ? (periodEnd ? `Valid until ${formatDate(periodEnd)}` : "Pick a start date") : "Set the last valid day"}
-          >
-            <Input
-              id="periodEnd"
-              name="periodEnd"
-              type="date"
-              value={periodEnd}
-              readOnly={Boolean(months)}
-              onChange={(ev) => setCustomEnd(ev.target.value)}
-              {...err("periodEnd")}
-            />
-          </Field>
-        </div>
-        {renewalNote && <p className="border-t border-border px-5 py-3 text-sm text-muted">{renewalNote}</p>}
-      </Card>
-
-      <Card>
-        <CardHeader title="Payment" description="Enter 0 received to record the fee as pending." />
-        <div className="grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3">
-          <Field label="Fee (₹)" htmlFor="amountDue" error={e.amountDue}>
-            <Input
-              id="amountDue"
-              name="amountDue"
-              inputMode="numeric"
-              value={amountDue}
-              onChange={(ev) => setAmountDue(ev.target.value)}
-              placeholder="1500"
-              maxLength={9}
-              {...err("amountDue")}
-            />
-          </Field>
-          <Field
-            label="Amount received (₹)"
-            htmlFor="amountPaid"
-            error={e.amountPaid}
-            hint={hasBalance ? `${formatInr(balance!)} left to pay` : balance === 0 ? "Paid in full" : undefined}
-          >
-            <Input
-              id="amountPaid"
-              name="amountPaid"
-              inputMode="numeric"
-              value={amountPaid}
-              onChange={(ev) => setPaidOverride(ev.target.value)}
-              maxLength={9}
-              {...err("amountPaid")}
-            />
-          </Field>
-          {paid !== 0 && (
-            <>
-              <Field label="Payment date" htmlFor="paymentDate" error={e.paymentDate}>
-                <Input
-                  id="paymentDate"
-                  name="paymentDate"
-                  type="date"
-                  defaultValue={sv.paymentDate ?? today}
-                  max={today}
-                  {...err("paymentDate")}
-                />
-              </Field>
-              <Field label="Method" htmlFor="method" error={e.method}>
-                <Select id="method" name="method" defaultValue={sv.method ?? "Cash"} {...err("method")}>
-                  {PAYMENT_METHODS.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
+                  {members.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name} · {m.id}
                     </option>
                   ))}
                 </Select>
               </Field>
-            </>
-          )}
-          {hasBalance && (
-            <Field
-              label="Balance due by"
-              htmlFor="balanceDueBy"
-              error={e.balanceDueBy}
-              hint="Shows in fee reminders from this date."
-            >
+            </div>
+            <Field label="Plan" htmlFor="plan" error={e.plan}>
+              <Select id="plan" name="plan" value={plan} onChange={(ev) => choosePlan(ev.target.value)} {...err("plan")}>
+                {PLANS.map((p) => (
+                  <option key={p.value} value={p.value}>
+                    {p.value}
+                    {p.months ? ` (${p.months} month${p.months > 1 ? "s" : ""})` : ""}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Field label="Period start" htmlFor="periodStart" error={e.periodStart}>
               <Input
-                id="balanceDueBy"
-                name="balanceDueBy"
+                id="periodStart"
+                name="periodStart"
                 type="date"
-                value={balanceDueBy || fallbackBalanceDate}
-                onChange={(ev) => setBalanceDueBy(ev.target.value)}
-                {...err("balanceDueBy")}
+                value={periodStart}
+                onChange={(ev) => setPeriodStart(ev.target.value)}
+                {...err("periodStart")}
               />
             </Field>
-          )}
-          <div className="sm:col-span-2 lg:col-span-3">
-            <Field label="Notes" htmlFor="notes" error={e.notes} optional hint="Receipt number, discount, etc.">
-              <Textarea id="notes" name="notes" defaultValue={sv.notes ?? ""} rows={2} maxLength={300} {...err("notes")} />
+            <Field
+              label="Period end"
+              htmlFor="periodEnd"
+              error={e.periodEnd}
+              hint={months ? (periodEnd ? `Valid until ${formatDate(periodEnd)}` : "Pick a start date") : "Set the last valid day"}
+            >
+              <Input
+                id="periodEnd"
+                name="periodEnd"
+                type="date"
+                value={periodEnd}
+                readOnly={Boolean(months)}
+                onChange={(ev) => setCustomEnd(ev.target.value)}
+                {...err("periodEnd")}
+              />
             </Field>
           </div>
-        </div>
-      </Card>
+          {renewalNote && (
+            <CardFooter>
+              <Icon name="info" className="h-4 w-4 shrink-0 text-info" />
+              {renewalNote}
+            </CardFooter>
+          )}
+        </Card>
 
-      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-        <Link href={cancelHref} className={buttonClasses("secondary", "lg")}>
-          Cancel
-        </Link>
-        <Button type="submit" size="lg" loading={pending}>
-          {pending ? "Saving…" : "Save payment"}
-        </Button>
+        <Card>
+          <CardHeader title="Payment" icon="fees" tone="primary" description="Enter 0 received to record the fee as pending." />
+          <div className="grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3">
+            <Field label="Fee (₹)" htmlFor="amountDue" error={e.amountDue}>
+              <Input
+                id="amountDue"
+                name="amountDue"
+                inputMode="numeric"
+                value={amountDue}
+                onChange={(ev) => setAmountDue(ev.target.value)}
+                placeholder="1500"
+                maxLength={9}
+                {...err("amountDue")}
+              />
+            </Field>
+            <Field
+              label="Amount received (₹)"
+              htmlFor="amountPaid"
+              error={e.amountPaid}
+              hint={hasBalance ? `${formatInr(balance!)} left to pay` : balance === 0 ? "Paid in full" : undefined}
+            >
+              <Input
+                id="amountPaid"
+                name="amountPaid"
+                inputMode="numeric"
+                value={amountPaid}
+                onChange={(ev) => setPaidOverride(ev.target.value)}
+                maxLength={9}
+                {...err("amountPaid")}
+              />
+            </Field>
+            {paid !== 0 && (
+              <>
+                <Field label="Payment date" htmlFor="paymentDate" error={e.paymentDate}>
+                  <Input
+                    id="paymentDate"
+                    name="paymentDate"
+                    type="date"
+                    defaultValue={sv.paymentDate ?? today}
+                    max={today}
+                    {...err("paymentDate")}
+                  />
+                </Field>
+                <Field label="Method" htmlFor="method" error={e.method}>
+                  <Select id="method" name="method" defaultValue={sv.method ?? "Cash"} {...err("method")}>
+                    {PAYMENT_METHODS.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </>
+            )}
+            {hasBalance && (
+              <Field
+                label="Balance due by"
+                htmlFor="balanceDueBy"
+                error={e.balanceDueBy}
+                hint="Shows in fee reminders from this date."
+              >
+                <Input
+                  id="balanceDueBy"
+                  name="balanceDueBy"
+                  type="date"
+                  value={balanceDueBy || fallbackBalanceDate}
+                  onChange={(ev) => setBalanceDueBy(ev.target.value)}
+                  {...err("balanceDueBy")}
+                />
+              </Field>
+            )}
+            <div className="sm:col-span-2 lg:col-span-3">
+              <Field label="Notes" htmlFor="notes" error={e.notes} optional hint="Receipt number, discount, etc.">
+                <Textarea id="notes" name="notes" defaultValue={sv.notes ?? ""} rows={2} maxLength={300} {...err("notes")} />
+              </Field>
+            </div>
+          </div>
+        </Card>
+
       </div>
+
+      <FormSummary
+        title="Payment summary"
+        heading={
+          <div className="flex items-center gap-3">
+            <MemberAvatar id={member?.id ?? "none"} name={member?.name ?? "?"} photoUrl={null} size="lg" />
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-text">{member?.name ?? "Choose a member"}</p>
+              <p className="tabular truncate text-xs text-subtle">{member ? `${member.id} · ${plan}` : plan}</p>
+            </div>
+          </div>
+        }
+        rows={[
+          [
+            "Period",
+            isIsoDate(periodStart) && isIsoDate(periodEnd) ? `${formatDate(periodStart)} – ${formatDate(periodEnd)}` : "—",
+          ],
+          ["Fee", due !== null ? formatInr(due) : "—"],
+          ["Received", paid !== null ? formatInr(paid) : "—"],
+          [
+            "Balance",
+            balance !== null ? (
+              <span className={balance > 0 ? "text-warning" : "text-success"}>{formatInr(Math.max(0, balance))}</span>
+            ) : (
+              "—"
+            ),
+          ],
+          ["Status", due !== null && paid !== null ? <FeeStatusBadge status={feeStatus(due, paid)} /> : "—"],
+        ]}
+        note={renewalNote ?? "A payment ID is created automatically when you save."}
+        footer={
+          <>
+            <Button type="submit" size="lg" loading={pending} className="w-full">
+              {pending ? "Saving…" : "Save payment"}
+            </Button>
+            <Link href={cancelHref} className={buttonClasses("secondary", "lg", "w-full")}>
+              Cancel
+            </Link>
+          </>
+        }
+      />
     </form>
   );
 }
